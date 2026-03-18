@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailwind CSS Test</title>
+    <script type="module" src="/src/main.tsx"></script>
+  </head>
+  <body class="bg-gradient-to-br from-purple-100 via-purple-50 to-white min-h-screen p-8">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-4xl font-bold text-purple-900 mb-6">Tailwind CSS Test Page</h1>
+      
+      <!-- Test Card -->
+      <div class="bg-white rounded-lg shadow-lg p-6 mb-6 border border-purple-200">
+        <h2 class="text-2xl font-semibold text-purple-800 mb-4">Test Card</h2>
+        <p class="text-purple-700 mb-4">
+          If you can see this card with proper styling (rounded corners, shadow, padding, and colors), 
+          Tailwind CSS is working correctly!
+        </p>
+        
+        <!-- Test Button -->
+        <button class="bg-purple-600 hover:bg-purple-700 text-white font-medium py-2 px-6 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2">
+          Test Button
+        </button>
+      </div>
+
+      <!-- Test Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="bg-purple-50 p-4 rounded-lg border border-purple-200">
+          <h3 class="text-lg font-semibold text-purple-900 mb-2">Box 1</h3>
+          <p class="text-purple-700">Grid layout working</p>
+        </div>
+        <div class="bg-purple-50 p-4 rounded-lg border border-purple-200">
+          <h3 class="text-lg font-semibold text-purple-900 mb-2">Box 2</h3>
+          <p class="text-purple-700">Flexbox working</p>
+        </div>
+        <div class="bg-purple-50 p-4 rounded-lg border border-purple-200">
+          <h3 class="text-lg font-semibold text-purple-900 mb-2">Box 3</h3>
+          <p class="text-purple-700">Responsive design working</p>
+        </div>
+      </div>
+
+      <!-- Test Typography -->
+      <div class="bg-white rounded-lg shadow-lg p-6">
+        <h2 class="text-2xl font-semibold text-purple-800 mb-4">Typography Test</h2>
+        <p class="text-purple-700 mb-2">This is regular text with text-purple-700</p>
+        <p class="text-purple-600 mb-2">This is text with text-purple-600</p>
+        <p class="text-purple-500 mb-2">This is text with text-purple-500</p>
+        <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">Badge with bg-purple-100</span>
+      </div>
+    </div>
+  </body>
+</html>

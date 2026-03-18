@@ -1,0 +1,39 @@
+# Backend Dockerfile
+FROM node:20-alpine AS backend-builder
+
+WORKDIR /app
+
+# Copy package files
+COPY backend/package*.json ./
+
+# Install dependencies (need dev deps for TypeScript compilation) with improved network settings
+RUN npm config set fetch-timeout 300000 && \
+    npm config set maxsockets 1 && \
+    npm ci
+
+# Copy source code (excluding tests)
+COPY backend/ .
+RUN rm -rf src/tests
+
+# Build TypeScript
+RUN npm run build
+
+# Production image
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy package files and install production dependencies with improved network settings
+COPY backend/package*.json ./
+RUN npm config set fetch-timeout 300000 && \
+    npm config set maxsockets 1 && \
+    npm ci --only=production
+
+# Copy built application from builder
+COPY --from=backend-builder /app/dist ./dist
+
+# Expose port
+EXPOSE 3000
+
+# Start the application
+CMD ["node", "dist/index.js"]
