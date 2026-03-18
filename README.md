@@ -273,8 +273,8 @@ npm test
 
 If ports are already in use:
 ```bash
-# Stop other containers
-docker stop crm_postgres n8n
+# Stop other containers using the same ports
+docker stop <container-name>
 
 # Or change ports in docker-compose.yml
 ```
